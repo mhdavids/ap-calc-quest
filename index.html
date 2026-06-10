@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Echoes of the Infinite — an AP Calculus AB Adventure</title>
+  <meta name="description" content="A time-travel adventure game that teaches the essentials of AP Calculus AB: eight eras, eight trials, one shattered Theorem." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>∫</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-left">
+        <div id="hud-chapter"></div>
+        <div id="hud-place"></div>
+      </div>
+      <div id="hud-right">
+        <div id="hud-insight">✦ 0</div>
+        <button id="btn-objectives" title="Objectives (J)">📜</button>
+        <button id="btn-codex" title="Codex (C)">📖</button>
+        <button id="btn-recap" title="Era briefing (R)">🗞️</button>
+        <button id="btn-mute" title="Sound (M)">🔊</button>
+        <button id="btn-exit" title="Leave era (Esc)">🗺️</button>
+      </div>
+    </div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="objectives-panel" class="panel hidden"></div>
+
+    <!-- Dialogue -->
+    <div id="dialogue" class="hidden">
+      <canvas id="dlg-portrait" width="120" height="120"></canvas>
+      <div id="dlg-main">
+        <div id="dlg-name"></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-choices" class="hidden"></div>
+        <div id="dlg-hint">Enter ▸</div>
+      </div>
+    </div>
+
+    <!-- Trial -->
+    <div id="trial" class="hidden">
+      <div class="trial-card">
+        <div id="trial-head" class="letter-kicker"></div>
+        <div id="trial-progress"></div>
+        <div id="trial-q"></div>
+        <div id="trial-answers"></div>
+        <div id="trial-explain" class="hidden"></div>
+        <button id="trial-next" class="btn-gold hidden">Next ▸</button>
+      </div>
+    </div>
+
+    <!-- Codex -->
+    <div id="codex" class="hidden">
+      <div class="codex-frame">
+        <div class="codex-side">
+          <div class="codex-top">
+            <h2>Codex <span id="codex-count"></span></h2>
+            <button id="codex-close">✕</button>
+          </div>
+          <input id="codex-search" type="text" placeholder="Search the Tome..." />
+          <div id="codex-list"></div>
+        </div>
+        <div id="codex-detail"></div>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <div id="title" class="screen hidden">
+      <div class="title-inner">
+        <div class="title-kicker">A TIME-TRAVEL ADVENTURE THROUGH AP® CALCULUS AB</div>
+        <h1 class="title-logo">ECHOES<span>of the</span>INFINITE</h1>
+        <div class="title-sub">Eight eras. Eight trials. One shattered Theorem. <br>450 BC → 1854</div>
+        <div class="title-buttons">
+          <button id="title-continue" class="btn-gold hidden">Continue the Journey ▸</button>
+          <button id="title-start" class="btn-gold">Begin the Journey</button>
+          <button id="title-help" class="btn-plain">How to Play</button>
+        </div>
+        <div class="title-foot">A study companion, not a substitute for your textbook.<br>
+        AP® is a trademark of the College Board, which was not involved in and does not endorse this game.</div>
+      </div>
+    </div>
+
+    <div id="atlas" class="screen hidden">
+      <div class="atlas-inner">
+        <h1 class="atlas-logo">The Continuum Atlas</h1>
+        <div id="atlas-stats"></div>
+        <div id="atlas-cards"></div>
+        <div class="atlas-buttons">
+          <button id="atlas-codex" class="btn-plain">📖 Codex (C)</button>
+          <button id="atlas-exam" class="btn-plain">🔒 Final Exam</button>
+          <button id="atlas-help" class="btn-plain">❓ Help</button>
+          <button id="atlas-reset" class="btn-plain danger">Reset the Tome</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="letter" class="hidden"></div>
+    <div id="vision" class="hidden"></div>
+    <div id="complete" class="hidden"></div>
+    <div id="finale" class="screen hidden"></div>
+    <div id="exam" class="screen hidden"></div>
+
+    <div id="help" class="hidden">
+      <div class="help-card">
+        <h2>How to Play</h2>
+        <table>
+          <tr><td><b>WASD / Arrows</b></td><td>Walk the era</td></tr>
+          <tr><td><b>E / Enter / Space</b></td><td>Talk · Examine · Advance dialogue</td></tr>
+          <tr><td><b>1 – 4</b></td><td>Pick dialogue & quiz answers</td></tr>
+          <tr><td><b>C</b></td><td>Codex — everything you've learned</td></tr>
+          <tr><td><b>J</b></td><td>Objectives</td></tr>
+          <tr><td><b>R</b></td><td>Re-read the era briefing</td></tr>
+          <tr><td><b>M</b></td><td>Mute</td></tr>
+          <tr><td><b>Esc</b></td><td>Leave a conversation · Back to the Atlas (chapter progress resets)</td></tr>
+        </table>
+        <p>Talk to <b>everyone</b> and examine every glowing artifact — they fill your Codex and open the era's <b>Echo portal</b>. The <b>Timeline Trial</b> at each portal needs 4/5 to pass; retries draw fresh questions. Finish all eight eras to unlock the 20-question <b>Final Exam</b>.</p>
+        <button id="help-close" class="btn-gold">Understood ▸</button>
+      </div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch">
+      <div id="t-pad">
+        <button id="t-up">▲</button>
+        <button id="t-left">◀</button>
+        <button id="t-right">▶</button>
+        <button id="t-down">▼</button>
+      </div>
+      <button id="t-act">E</button>
+    </div>
+
+    <div id="loading">Opening the Tome of the Infinite…</div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
