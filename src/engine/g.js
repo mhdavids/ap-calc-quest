@@ -58,12 +58,14 @@ export function hasFlag(flag) {
 }
 
 // Minimal rich text: **bold**, *italic*, plus math helpers — ^{...} for
-// superscripts and _{...} for subscripts (e.g. e^{−2x}, x_{0}). HTML-escaped first.
+// superscripts, _{...} for subscripts (e.g. e^{−2x}, x_{0}), and lim_{x→a},
+// which typesets AP-style with the approach stacked BELOW the lim. HTML-escaped first.
 export function rich(text) {
   return String(text)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/\*(.+?)\*/g, '<i>$1</i>')
+    .replace(/lim_\{(.+?)\}/g, '<span class="lim">lim<span class="lim-under">$1</span></span>')
     .replace(/\^\{(.+?)\}/g, '<sup>$1</sup>')
     .replace(/_\{(.+?)\}/g, '<sub>$1</sub>');
 }
@@ -72,6 +74,7 @@ export function rich(text) {
 export function plainText(text) {
   return String(text)
     .replace(/\*\*?/g, '')
+    .replace(/lim_\{(.+?)\}/g, 'lim $1 ')
     .replace(/\^\{(.+?)\}/g, '^$1')
     .replace(/_\{(.+?)\}/g, '$1');
 }

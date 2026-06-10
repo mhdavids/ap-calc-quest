@@ -62,6 +62,9 @@ export const ch02 = {
       { flag: 'c2.wickins', label: 'Compare notes with Wickins' },
       { flag: 'c2.wastebook', label: 'Read the Waste Book' },
       { flag: 'c2.apple', label: 'Examine the fallen apple' },
+      { flag: 'c2.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c2.forge', label: 'Forge a derivative from the definition' },
+      { flag: 'c2.slope', label: 'Sketch the tangent at the Slope Station' },
     ],
 
     npcs: [
@@ -188,6 +191,52 @@ export const ch02 = {
         codex: 'differentiability', insight: 2, set: 'c2.apple',
       },
       {
+        id: 'spark2', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 21, y: 3,
+        set: 'c2.spark', codex: 'trig-derivatives-all',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'd/dx sin x = cos x', t: true },
+            { q: 'd/dx eˣ = x·eˣ⁻¹', t: false },
+            { q: 'f′(a) is the slope of the tangent line at x = a', t: true },
+            { q: '(fg)′ = f′g′', t: false },
+            { q: 'd/dx tan x = sec²x', t: true },
+            { q: 'Differentiable at a ⇒ continuous at a', t: true },
+            { q: 'Continuous at a ⇒ differentiable at a', t: false },
+            { q: 'd/dx √x = 1/(2√x)', t: true },
+            { q: 'd/dx [c·f(x)] = c·f′(x)', t: true },
+            { q: 'd/dx sec x = sec x · tan x', t: true },
+          ],
+        },
+      },
+      {
+        id: 'forge2', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 3, y: 7,
+        set: 'c2.forge',
+        station: {
+          type: 'forge',
+          title: 'Derivative from the definition',
+          prompt: 'Compute f′(x) for f(x) = x² straight from the limit definition:',
+          steps: [
+            'Write the difference quotient: [(x + h)² − x²] / h',
+            'Expand the square: (x + h)² = x² + 2xh + h²',
+            'Subtract f(x): the numerator collapses to 2xh + h²',
+            'Divide through by h: 2x + h',
+            'Let h → 0: f′(x) = 2x',
+          ],
+        },
+      },
+      {
+        id: 'slope2', kind: 'station', icon: 'ruler', name: 'the Slope Sketcher', x: 16, y: 8,
+        set: 'c2.slope', codex: 'normal-line',
+        station: {
+          type: 'slope',
+          title: 'Tangent to the parabola',
+          prompt: 'The pink dot marks x = 2 on y = x²/4. Dial your gold line until it *kisses* the curve there — tangent, not crossing.',
+          f: (x) => 0.25 * x * x,
+          x0: 2, range: [-1, 4],
+        },
+      },
+      {
         id: 'plague-notice', kind: 'sign', name: 'the parish plague notice', x: 2, y: 11,
         lines: [
           '“By order: ye colleges of Cambridge stand CLOSED until ye visitation of plague be past. Anno 1665–66.” The paper is sun-bleached; the dread has gone quiet.',
@@ -232,6 +281,8 @@ export const ch02 = {
     'differentiability': { term: 'Differentiability ⇒ continuity', def: 'If f′(a) exists, f is continuous at a — but continuity does NOT give differentiability. Failure modes at a point: corner (|x| at 0: one-sided slopes disagree), cusp, vertical tangent (slope → ±∞), or any discontinuity. Smooth means no surprises under the magnifying glass.', unit: '2' },
     'fluxions': { term: 'Fluxions (Newton’s calculus)', def: 'Newton’s name for derivatives, developed at Woolsthorpe during the plague years 1665–66: a flowing quantity (a “fluent”) has a rate of flow (its “fluxion,” written ẋ). Same mathematics as Leibniz’s dy/dx, different clothes — and the wardrobe dispute became the priority war of the 1700s.', unit: '2' },
     'annus-mirabilis': { term: 'The annus mirabilis (1665–66)', def: 'With Cambridge closed by plague, Newton — age 22–24, at his mother’s Woolsthorpe farm — laid the foundations of calculus, universal gravitation, and optics in roughly eighteen months. He published almost none of it for decades, with consequences (see: priority dispute).', unit: '2' },
+    'trig-derivatives-all': { term: 'All six trig derivatives', def: '(sin)′ = cos; (cos)′ = −sin; (tan)′ = sec²x; (sec)′ = sec x·tan x; (cot)′ = −csc²x; (csc)′ = −csc x·cot x. Pattern: every “co-” function takes a minus sign. Memorize all six cold — tan and sec appear constantly in chain-rule composites.', unit: '2' },
+    'normal-line': { term: 'Normal lines', def: 'The normal at x = a is perpendicular to the tangent there: slope = −1/f′(a) (negative reciprocal). Same point-slope recipe: y = f(a) − [1/f′(a)](x − a). If f′(a) = 0 the tangent is horizontal and the normal is the vertical line x = a.', unit: '2' },
   },
 
   trial: {

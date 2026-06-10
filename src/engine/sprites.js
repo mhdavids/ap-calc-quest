@@ -215,6 +215,16 @@ export function drawObjectIcon(ctx, kind, cx, cy, t, accent = '#ffd76e') {
     case 'candle': ctx.fillStyle = '#efe6c8'; ctx.fillRect(-2.5, -6, 5, 13); ctx.fillStyle = '#ffb94e'; ctx.beginPath(); ctx.ellipse(0, -9, 2.5, 4 + Math.sin(t * 9) * 0.7, 0, 0, Math.PI * 2); ctx.fill(); break;
     case 'wall':   ctx.fillStyle = '#9aa0a6'; ctx.fillRect(-8, -7, 16, 14); ctx.fillStyle = '#e0529c'; ctx.fillRect(-8, -7, 16, 4); ctx.fillStyle = '#46b1e1'; ctx.fillRect(-4, -3, 9, 3); break;
     case 'ticket': ctx.fillStyle = '#e8d9ae'; ctx.fillRect(-10, -5, 20, 10); ctx.strokeStyle = '#8a5a2e'; ctx.strokeRect(-7, -2.5, 14, 5); break;
+    case 'bolt':   ctx.fillStyle = '#f2d24b'; ctx.beginPath(); ctx.moveTo(3, -11); ctx.lineTo(-6, 2); ctx.lineTo(-1, 2); ctx.lineTo(-3, 11); ctx.lineTo(6, -2); ctx.lineTo(1, -2); ctx.closePath(); ctx.fill(); ctx.stroke(); break;
+    case 'puzzle': ctx.fillStyle = '#7fb6d4'; ctx.fillRect(-9, -7, 9, 9); ctx.fillRect(0, -2, 9, 9); ctx.strokeRect(-9, -7, 9, 9); ctx.strokeRect(0, -2, 9, 9); ctx.fillStyle = '#f2d24b'; ctx.fillRect(-3, -4, 6, 6); break;
+    case 'ruler': {
+      ctx.strokeStyle = '#e8e4da'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-9, 5); ctx.quadraticCurveTo(0, -12, 9, 2); ctx.stroke();
+      ctx.strokeStyle = '#ffd76e';
+      ctx.beginPath(); ctx.moveTo(-9, -6); ctx.lineTo(9, 6); ctx.stroke();
+      ctx.fillStyle = '#e0529c'; ctx.beginPath(); ctx.arc(0, -1, 3, 0, Math.PI * 2); ctx.fill();
+      break;
+    }
     default:       ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(7, 0); ctx.lineTo(0, 10); ctx.lineTo(-7, 0); ctx.closePath(); ctx.fill();
   }
   ctx.restore();

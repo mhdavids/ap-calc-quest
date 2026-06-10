@@ -147,7 +147,11 @@ export const World = {
   promptFor(target) {
     if (!target) return null;
     if (target.type === 'npc') return `Talk to ${target.ref.name}`;
-    if (target.type === 'obj') return target.ref.kind === 'artifact' ? `Examine ${target.ref.name}` : `Read ${target.ref.name}`;
+    if (target.type === 'obj') {
+      const o = target.ref;
+      if (o.kind === 'station') return `${G.flags.has(o.set) ? 'Replay' : 'Challenge'}: ${o.name}`;
+      return o.kind === 'artifact' ? `Examine ${o.name}` : `Read ${o.name}`;
+    }
     if (target.type === 'portal') return G.scene.portalLabel || 'Step through the Echo portal';
     return null;
   },
@@ -157,7 +161,8 @@ export const World = {
       G.dialogue.startNpc(target.ref);
     } else if (target.type === 'obj') {
       const o = target.ref;
-      G.dialogue.startObject(o);
+      if (o.kind === 'station') G.minigames.start(o);
+      else G.dialogue.startObject(o);
     } else if (target.type === 'portal') {
       if (this.onPortal) this.onPortal();
     }

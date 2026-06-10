@@ -64,6 +64,8 @@ export const ch03 = {
       { flag: 'c3.mencke', label: 'Proof the new tables with Dr. Mencke' },
       { flag: 'c3.circle', label: 'Examine the engraved circle plate' },
       { flag: 'c3.mirror', label: 'Examine the looking glass' },
+      { flag: 'c3.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c3.forge', label: 'Forge a chain-rule derivative' },
     ],
 
     npcs: [
@@ -183,6 +185,41 @@ export const ch03 = {
         codex: 'inverse-functions', insight: 2, set: 'c3.mirror',
       },
       {
+        id: 'spark3', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 20, y: 8,
+        set: 'c3.spark', codex: 'table-chain-rule',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'd/dx sin(x²) = 2x·cos(x²)', t: true },
+            { q: 'd/dx (x² + 1)⁵ = 5(x² + 1)⁴', t: false },
+            { q: 'If h(x) = f(g(x)), then h′(2) = f′(g(2))·g′(2)', t: true },
+            { q: 'For x² + y² = 25, dy/dx = −x/y', t: true },
+            { q: 'If f(3) = 7 and f′(3) = 2, then (f⁻¹)′(7) = 1/2', t: true },
+            { q: 'd/dx arctan x = 1/√(1 − x²)', t: false },
+            { q: 'd/dx ln(5x) = 1/x', t: true },
+            { q: 'The second derivative of x⁵ is 20x³', t: true },
+            { q: 'd/dx 2ˣ = x·2ˣ⁻¹', t: false },
+            { q: 'Implicit differentiation requires solving for y first', t: false },
+          ],
+        },
+      },
+      {
+        id: 'forge3', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 3, y: 8,
+        set: 'c3.forge', codex: 'second-deriv-implicit',
+        station: {
+          type: 'forge',
+          title: 'Chain rule, layer by layer',
+          prompt: 'Differentiate y = sin(3x²) the way the machine intends:',
+          steps: [
+            'Name the layers: outer sin(u), inner u = 3x²',
+            'Differentiate the outer at the inner: cos(3x²) — inner kept intact',
+            'Differentiate the inner: du/dx = 6x',
+            'Multiply the rates: dy/dx = 6x·cos(3x²)',
+            'Sanity check: no u left anywhere — the answer lives entirely in x',
+          ],
+        },
+      },
+      {
         id: 'acta', kind: 'sign', name: 'the Acta Eruditorum board', x: 2, y: 5,
         lines: [
           '“ACTA ERUDITORUM, Leipzig, October 1684: *Nova Methodus pro Maximis et Minimis, itemque Tangentibus... per G.G.L.* — a new method for maxima, minima, and tangents, by a remarkable kind of calculus.”',
@@ -224,6 +261,8 @@ export const ch03 = {
     'inverse-trig-derivatives': { term: 'Inverse trig derivatives', def: 'd/dx arcsin x = 1/√(1−x²); d/dx arctan x = 1/(1+x²); (arccos x)′ = −1/√(1−x²). Derived by the inverse rule: e.g. y = arcsin x means sin y = x, so cos y · y′ = 1 and y′ = 1/cos y = 1/√(1−x²). With the chain rule: d/dx arctan(g) = g′/(1+g²).', unit: '3' },
     'nova-methodus': { term: 'Nova Methodus (1684)', def: 'Leibniz’s six-page paper in Leipzig’s Acta Eruditorum — the first published account of differential calculus: d-notation, rules for sums, products, quotients, powers, applications to tangents, maxima and minima. Print priority: Leibniz 1684; private priority: Newton’s 1665–66 notebooks.', unit: '3' },
     'priority-dispute': { term: 'The Newton–Leibniz priority dispute', def: 'A nationalist feud (c. 1699–1716) over who invented calculus. The Royal Society’s 1712 “investigation” — chaired by its president, Newton, who drafted the report himself — ruled for Newton. Modern verdict: independent discovery. Lasting damage: Britain kept fluxion notation and fell behind the dy/dx-wielding Continent for a century.', unit: '3' },
+    'table-chain-rule': { term: 'Chain rule from tables', def: 'Given a table of f, g, f′, g′ values: for h(x) = f(g(x)), h′(a) = f′(g(a))·g′(a) — read g(a) first, look up f′ AT that inner value (not at a!), multiply by g′(a). Reading f′(a) instead of f′(g(a)) is the planted trap in every version of this question.', unit: '3' },
+    'second-deriv-implicit': { term: 'Second derivatives, implicitly', def: 'To get d²y/dx² from an implicit curve: differentiate the dy/dx expression again (quotient/product rule as needed), and wherever dy/dx reappears, substitute the expression you already found. Example: x² + y² = 25 gives y′ = −x/y, then y″ = −(y − x·y′)/y² = −(y² + x²)/y³ = −25/y³ after substituting.', unit: '3' },
   },
 
   trial: {

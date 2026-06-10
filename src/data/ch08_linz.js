@@ -64,6 +64,8 @@ export const ch08 = {
       { flag: 'c8.susanna', label: 'Retrace the wedding journey with Susanna' },
       { flag: 'c8.rod', label: 'Examine the gauging rod' },
       { flag: 'c8.halfbarrel', label: 'Examine the sectioned cask' },
+      { flag: 'c8.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c8.forge', label: 'Forge a washer-volume setup' },
     ],
 
     npcs: [
@@ -181,6 +183,41 @@ export const ch08 = {
         codex: 'slice-philosophy', insight: 2, set: 'c8.halfbarrel',
       },
       {
+        id: 'spark8', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 4, y: 12,
+        set: 'c8.spark', codex: 'area-wrt-y',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'Area between curves = ∫ (top − bottom) dx', t: true },
+            { q: 'Disc method: V = π∫ r(x)² dx', t: true },
+            { q: 'A washer slice has area π(R − r)²', t: false },
+            { q: 'Square cross-sections of side w contribute area w²', t: true },
+            { q: 'Average value of f on [a, b] = (f(a) + f(b))/2', t: false },
+            { q: 'Displacement can be zero while total distance is positive', t: true },
+            { q: 'Total distance traveled = ∫ |v(t)| dt', t: true },
+            { q: 'Cross-section volumes always include a factor of π', t: false },
+            { q: 's(b) = s(a) + ∫ₐᵇ v(t) dt', t: true },
+            { q: 'The average value of x² on [0, 3] is 3', t: true },
+          ],
+        },
+      },
+      {
+        id: 'forge8', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 13, y: 10,
+        set: 'c8.forge',
+        station: {
+          type: 'forge',
+          title: 'Washer volume setup',
+          prompt: 'The region between y = x and y = x² (0 ≤ x ≤ 1) revolves about the x-axis. Build the volume:',
+          steps: [
+            'Find the intersections: x = x² at x = 0 and x = 1 — those are the bounds',
+            'Measure from the axis: outer radius R = x, inner radius r = x²',
+            'One slice’s area: π(R² − r²) = π(x² − x⁴) — square FIRST, subtract second',
+            'Assemble the integral: V = π∫₀¹ (x² − x⁴) dx',
+            'Evaluate: π(1/3 − 1/5) = 2π/15',
+          ],
+        },
+      },
+      {
         id: 'wedding-notice', kind: 'sign', name: 'the wedding ledger, framed', x: 21, y: 5,
         lines: [
           '“ANNO 1613 — KEPLER, Johannes, imperial mathematician, to REUTTINGER, Susanna, of Efferding. Wine for the feast: four casks, gauged by rod.” The figure beside “gauged by rod” has been crossed out — twice, with feeling — and re-totaled in a small, precise astronomer’s hand.',
@@ -221,6 +258,7 @@ export const ch08 = {
     'kepler-barrels': { term: 'Kepler & the wine barrels (1613–15)', def: 'At his 1613 wedding in Linz, Kepler balked at the merchant’s one-rod diagonal gauging of barrels and worked out cask volumes by summing infinitely thin discs — published as Nova stereometria doliorum vinariorum (1615), a direct ancestor of the definite integral, twenty years before Cavalieri’s principle and seventy before Newton–Leibniz.', unit: '8' },
     'stereometria': { term: 'Nova stereometria (and the best barrel)', def: 'Kepler’s 1615 wine-barrel book computed volumes for dozens of solids of revolution and showed Austrian casks were near-optimal: among barrels measurable by one diagonal rod, theirs maximized volume — an optimization argument (flat maximum ⇒ rod-friendly shape) decades ahead of its tools.', unit: '8' },
     'slice-philosophy': { term: 'The slicing principle', def: 'Every Unit 8 volume is the same three steps: (1) describe one slice’s area A as a function of position; (2) thicken it by dx; (3) integrate. Discs: A = πr². Washers: A = π(R²−r²). Squares: A = side². Kepler sliced casks; Cavalieri made it a principle; Riemann made it rigorous. One idea, three centuries of polish.', unit: '8' },
+    'area-wrt-y': { term: 'Integrating with respect to y', def: 'When a region is bounded left-and-right rather than top-and-bottom (or the curves are x = g(y)), slice HORIZONTALLY: A = ∫ (right − left) dy, with y-bounds at the intersections. Rewrite each curve as x in terms of y first (y = √x becomes x = y²). Same idea for volumes about the y-axis: discs π∫(x-radius)² dy.', unit: '8' },
   },
 
   trial: {

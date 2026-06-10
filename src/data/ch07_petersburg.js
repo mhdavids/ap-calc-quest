@@ -67,6 +67,8 @@ export const ch07 = {
       { flag: 'c7.daniel', label: 'Help Daniel Bernoulli pack (and separate)' },
       { flag: 'c7.mishka', label: 'Rescue Mishka’s cooling coffee' },
       { flag: 'c7.letters', label: 'Examine the outgoing post' },
+      { flag: 'c7.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c7.forge', label: 'Forge a separation of variables' },
     ],
 
     npcs: [
@@ -197,6 +199,41 @@ export const ch07 = {
         codex: 'euler-petersburg', insight: 2, set: 'c7.letters',
       },
       {
+        id: 'spark7', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 4, y: 11,
+        set: 'c7.spark', codex: 'growth-words',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'y = Ce^{kx} solves dy/dx = ky', t: true },
+            { q: 'A slope field draws a segment of slope f(x, y) at each grid point', t: true },
+            { q: 'dy/dx = x + y is separable', t: false },
+            { q: 'An initial condition selects one curve from the general family', t: true },
+            { q: 'If dP/dt = 0.03P, then P grows at 3% of its current size per unit time', t: true },
+            { q: 'dy/dt = −5 describes exponential decay', t: false },
+            { q: 'Verifying a proposed solution requires solving the equation first', t: false },
+            { q: 'For dy/dx = y², separation gives ∫ y⁻² dy = ∫ dx', t: true },
+            { q: 'Exponential decay reaches zero in finite time', t: false },
+            { q: 'In the slope field for dy/dx = x², every dash in a vertical column has the same tilt', t: true },
+          ],
+        },
+      },
+      {
+        id: 'forge7', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 16, y: 12,
+        set: 'c7.forge',
+        station: {
+          type: 'forge',
+          title: 'Separation of variables',
+          prompt: 'Solve dy/dt = ky with y(0) = y₀ — the AB classic, in order:',
+          steps: [
+            'Separate the variables: dy/y = k dt',
+            'Integrate both sides: ln|y| = kt + C',
+            'Exponentiate to free y: y = Ce^{kt}',
+            'Apply the initial condition y(0) = y₀: C = y₀',
+            'State the particular solution: y = y₀e^{kt}',
+          ],
+        },
+      },
+      {
         id: 'icesign', kind: 'sign', name: 'the ice-cutters’ board', x: 9, y: 4,
         lines: [
           '“CURRENT MARKS, WINTER 1733 — scratched at each station by order of the harbor. Trust the arrow where you STAND, not where you wish to be.” The board diagrams the dashes: level along one diagonal, steepening away from it.',
@@ -245,6 +282,7 @@ export const ch07 = {
     'ky-solution': { term: 'The reflex: dy/dt = ky ⇒ y = y₀e^{kt}', def: 'Memorize the equivalence in both directions — AP questions state one side and expect the other instantly. Derivation when demanded: separate (dy/y = k dt), integrate (ln|y| = kt + C), exponentiate (y = ±e^{C}e^{kt} = y₀e^{kt}).', unit: '7' },
     'cooling': { term: 'Newton’s law of cooling (enrichment)', def: 'dT/dt = −k(T − T_{env}): the rate of cooling is proportional to the temperature *gap*. Substitute u = T − T_{env} and it becomes du/dt = −ku — exponential decay of the gap, so T approaches the environment asymptotically. A separable-equations workout with a storyline.', unit: '7' },
     'euler-petersburg': { term: 'Euler in St. Petersburg', def: 'Recruited to the new Russian Academy at 20 (1727), Euler became its mathematical engine: ~30,000 pages over a lifetime, spanning a Berlin period (1741–66) and a return to Petersburg, undiminished — accelerated, even — by near-total blindness from 1771. The most prolific mathematician in history; e, f(x), Σ, and i are all his notation.', unit: '7' },
+    'growth-words': { term: 'Translating growth language', def: '“Rate of change proportional to the amount present” ⇒ dy/dt = ky ⇒ y = y₀e^{kt}. “Decreases at a rate proportional to…” ⇒ k < 0. “Grows at a constant rate” ⇒ dy/dt = c (LINEAR, not exponential). “Proportional to the difference between y and A” ⇒ dy/dt = k(y − A). The exam tests the translation more than the solving — underline the rate sentence and transcribe it symbol for symbol.', unit: '7' },
   },
 
   trial: {

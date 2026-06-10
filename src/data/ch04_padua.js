@@ -63,6 +63,9 @@ export const ch04 = {
       { flag: 'c4.ippolito', label: 'Grind a lens with Maestro Ippolito' },
       { flag: 'c4.pendulum', label: 'Examine the swinging lamp' },
       { flag: 'c4.spyglass', label: 'Examine the spyglass' },
+      { flag: 'c4.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c4.forge', label: 'Forge a related-rates solution' },
+      { flag: 'c4.slope', label: 'Read a velocity at the Slope Station' },
     ],
 
     npcs: [
@@ -191,6 +194,52 @@ export const ch04 = {
         codex: 'telescope-1609', insight: 2, set: 'c4.spyglass',
       },
       {
+        id: 'spark4', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 3, y: 9,
+        set: 'c4.spark', codex: 'average-rate-applied',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'If velocity and acceleration share a sign, speed is increasing', t: true },
+            { q: 'Speed equals |velocity|', t: true },
+            { q: 'A particle is “at rest” when its acceleration is zero', t: false },
+            { q: 'In related rates, substitute the instant’s values BEFORE differentiating', t: false },
+            { q: 'If V = (4/3)πr³, then dV/dt = 4πr²·(dr/dt)', t: true },
+            { q: 'L’Hôpital’s rule applies to any limit of a quotient', t: false },
+            { q: 'Linearization at a: L(x) = f(a) + f′(a)(x − a)', t: true },
+            { q: 'Where f is concave down, a tangent-line estimate is an overestimate', t: true },
+            { q: 'lim_{x→0} sin(5x)/x = 5', t: true },
+            { q: 'If s is in meters and t in seconds, s″(t) has units m/s', t: false },
+          ],
+        },
+      },
+      {
+        id: 'forge4', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 15, y: 12,
+        set: 'c4.forge',
+        station: {
+          type: 'forge',
+          title: 'Related rates, by the book',
+          prompt: 'A 10-ft ladder slides: the foot moves out at 1 ft/s. Find the top’s rate when the foot is 6 ft out.',
+          steps: [
+            'Draw it; name x (foot) and y (top) — both functions of time',
+            'Relate the variables: x² + y² = 100',
+            'Differentiate in t (chain rule): 2x·x′ + 2y·y′ = 0',
+            'NOW substitute the instant: x = 6, y = 8, x′ = 1',
+            'Solve: y′ = −3/4 — the top descends at 3/4 ft/s',
+          ],
+        },
+      },
+      {
+        id: 'slope4', kind: 'station', icon: 'ruler', name: 'the Slope Sketcher', x: 18, y: 3,
+        set: 'c4.slope',
+        station: {
+          type: 'slope',
+          title: 'Read the velocity',
+          prompt: 'This curve is a *position* graph s(t). Your line’s slope at the dot (t = 4) **is** the velocity there. Find it. (Is the particle moving forward or backward?)',
+          f: (t) => -0.5 * t * t + 3 * t,
+          x0: 4, range: [0, 6],
+        },
+      },
+      {
         id: 'towerplaque', kind: 'sign', name: 'a student’s tower sketch', x: 3, y: 6,
         lines: [
           'A charcoal sketch of the Pisa tower, two balls falling — one great, one small — striking together. Beneath, in a student’s hand: *“The maestro says whether he truly dropped them from the tower is between him and his biographer. The argument needs no tower: tie the balls together and Aristotle contradicts himself.”',
@@ -232,6 +281,7 @@ export const ch04 = {
     'differentials': { term: 'Differentials', def: 'dy = f′(x)·dx: the tangent line’s predicted change in y for a small change dx in x. Same mathematics as linearization, written incrementally — the language of error estimates: a 0.1 error in a side of a square of side 6 propagates dA = 2(6)(0.1) = 1.2 in area.', unit: '4' },
     'lhopital': { term: 'L’Hôpital’s rule', def: 'If lim f(x)/g(x) is genuinely 0/0 or ∞/∞, then lim f/g = lim f′/g′ (when the latter exists). VERIFY THE FORM FIRST — applying it to a non-indeterminate limit is both wrong and penalized. Differentiate numerator and denominator separately (no quotient rule). Named for the Marquis de l’Hôpital (textbook, 1696); discovered by his paid tutor Johann Bernoulli.', unit: '4' },
     'telescope-1609': { term: 'Galileo’s telescope (1609–10)', def: 'Hearing of a Dutch spyglass, Galileo built his own in Padua and pushed it to ~20×, demonstrating it to the Venetian Senate (ships sighted hours early; salary doubled). Aimed at the sky, it yielded the Starry Messenger (1610): lunar mountains, Jupiter’s four moons — the heavens as measurable, changing things.', unit: '4' },
+    'average-rate-applied': { term: 'Average vs instantaneous rate (applied)', def: 'Average rate over [a,b] = [f(b) − f(a)]/(b − a) — a SECANT slope, computed from two values, no calculus needed. Instantaneous rate at a = f′(a) — a TANGENT slope. Exam tells: “average velocity/rate over the interval” ⇒ difference quotient; “at time t = …” or “when x = …” ⇒ derivative. Matching the wrong tool to the phrase is a free point lost.', unit: '4' },
   },
 
   trial: {

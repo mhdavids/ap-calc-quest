@@ -64,6 +64,8 @@ export const ch06 = {
       { flag: 'c6.ftc', label: 'Bring the two halves before Gauss' },
       { flag: 'c6.slate', label: 'Read the lecture slate' },
       { flag: 'c6.ledger', label: 'Examine the waterworks ledger' },
+      { flag: 'c6.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c6.forge', label: 'Forge a u-substitution' },
     ],
 
     npcs: [
@@ -186,6 +188,41 @@ export const ch06 = {
         codex: 'accumulation-context', insight: 2, set: 'c6.ledger',
       },
       {
+        id: 'spark6', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 20, y: 12,
+        set: 'c6.spark', codex: 'integral-geometry',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: '∫₁⁴ 2x dx = 15', t: true },
+            { q: 'A left Riemann sum underestimates the integral of any increasing function', t: true },
+            { q: 'd/dx ∫₀ˣ f(t) dt = f(x)', t: true },
+            { q: '∫ₐᵇ f(x) dx = F(a) − F(b)', t: false },
+            { q: 'Area below the x-axis counts as negative in a definite integral', t: true },
+            { q: '∫ (1/x) dx = x⁰/0 + C', t: false },
+            { q: 'The trapezoid sum is the average of the left and right sums', t: true },
+            { q: 'A function has exactly one antiderivative', t: false },
+            { q: '∫₂⁵ f = ∫₀⁵ f − ∫₀² f', t: true },
+            { q: 'u-substitution is the product rule run in reverse', t: false },
+          ],
+        },
+      },
+      {
+        id: 'forge6', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 6, y: 9,
+        set: 'c6.forge',
+        station: {
+          type: 'forge',
+          title: 'u-substitution',
+          prompt: 'Evaluate ∫ 2x(x² + 1)³ dx by substitution:',
+          steps: [
+            'Spot a function and its derivative living together: x² + 1, and its 2x',
+            'Set u = x² + 1, so that du = 2x dx',
+            'Rewrite the integral entirely in u: ∫ u³ du',
+            'Integrate in u: u⁴/4 + C',
+            'Back-substitute: (x² + 1)⁴/4 + C — and check by differentiating',
+          ],
+        },
+      },
+      {
         id: 'gradient', kind: 'artifact', icon: 'star', name: 'the two Echo halves', x: 12, y: 9,
         lines: [
           'Your satchel has been warm all chapter, and here, on the parquet where the lectern’s shadow falls at noon, it finally opens itself: the **slope-half** and the **area-half** drift out, circling each other like binary stars.',
@@ -228,6 +265,7 @@ export const ch06 = {
     'accumulation-context': { term: 'Accumulation in context (net change)', def: 'Integrate a rate, get net change: amount(b) = amount(a) + ∫_{a}^{b} (rate) dt. Water from inflow rates, people from entry rates, position from velocity. Units multiply: (barrels/hour)·(hours) = barrels. The “+ amount(a)” is the most-forgotten term on free response.', unit: '6' },
     'u-sub': { term: 'u-substitution', def: 'The chain rule in reverse: if the integrand contains g(x) and g′(x) as a factor, set u = g(x), du = g′(x)dx and integrate in u. ∫2x(x²+1)³dx = ∫u³du = (x²+1)⁴/4 + C. Definite integrals: convert the bounds to u-values and finish without returning to x. Constants can be patched (du off by a factor); missing *functions* cannot.', unit: '6' },
     'habilitation': { term: 'Riemann’s 1854 habilitation', def: 'To qualify as a Göttingen lecturer, Riemann offered three topics; Gauss — uncharacteristically curious — chose the hardest: the foundations of geometry. The June 10, 1854 lecture invented Riemannian geometry (curved space measured from within), the eventual mathematical language of general relativity. Gauss, hardest of graders, walked home astonished.', unit: '6' },
+    'integral-geometry': { term: 'Integrals from graphs (geometry)', def: 'When f is made of line segments and circular arcs, evaluate ∫ₐᵇ f by AREA FORMULAS, not antiderivatives: triangles (½bh), rectangles, trapezoids, semicircles (½πr²) — counting regions below the axis as negative. A graph-of-f′ problem usually wants exactly this: accumulate signed areas piece by piece.', unit: '6' },
   },
 
   trial: {

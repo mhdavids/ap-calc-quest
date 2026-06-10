@@ -1,8 +1,8 @@
-# Echoes of Europa 📜
+# Echoes of the Infinite ∫
 
-**A time-travel adventure game that teaches the essentials of AP® European History.**
+**A time-travel adventure game that teaches the essentials of AP® Calculus AB.**
 
-The Grand Chronicle of Europe — five centuries of memory — has shattered into ten **Echoes**, each stranded in its own era. You're the apprentice sent to recover them: walk each era, talk to the people living it (Lorenzo de' Medici, Luther's editor, a Huguenot weaver, Olympe de Gouges, Bismarck, a WAAF radar plotter, the border guard on the night of November 9th...), collect artifacts, and pass each era's **Timeline Trial** to move on. Finish all ten and sit the 20-question **Final Exam** for an AP-style 1–5 score.
+The **Fundamental Theorem of Calculus** — the bridge joining the derivative and the integral — has shattered into eight **Echoes**, scattered across twenty-three centuries. You're the apprentice sent to recover them: walk each era, learn from the people who actually built calculus (Zeno, Archimedes, Newton in his plague-year orchard, Leibniz, Galileo, Fermat, Riemann with Gauss in the front row, Euler, Kepler at his own wedding), clear each era's challenge stations, and pass its **Timeline Trial** to move on. Finish all eight and sit the 20-question **Final Exam** for an AP-style 1–5 score.
 
 Zero dependencies. Vanilla JS + canvas. One `index.html`.
 
@@ -11,9 +11,9 @@ Zero dependencies. Vanilla JS + canvas. One `index.html`.
 Any static server works:
 
 ```bash
-cd ap-euro-quest
-python3 -m http.server 8780
-# → http://localhost:8780
+cd ap-calc-quest
+python3 -m http.server 8781
+# → http://localhost:8781
 ```
 
 (ES modules require a server — opening `index.html` via `file://` won't work.)
@@ -27,55 +27,42 @@ Deploys as-is to Vercel/Netlify/GitHub Pages — no build step.
 | WASD / Arrows | Move |
 | E / Enter / Space | Talk · Examine · Advance dialogue |
 | 1–4 | Pick dialogue & quiz answers |
+| ↑/↓ + Enter | Slope Sketcher controls |
 | C | Codex (everything you've learned, searchable) |
 | J | Objectives |
 | R | Re-read the era briefing |
 | M | Mute |
-| Esc | Back to the Atlas |
+| Esc | Back to the Atlas · Abandon a challenge |
 
 Basic touch controls appear on touchscreen devices.
 
-## The ten chapters ↔ the nine AP units
+## The eight chapters ↔ the eight AP units
 
 | Ch | Era | AP Unit |
 |---|---|---|
-| I | Florence, 1490 — *The Painter's Republic* | 1 Renaissance |
-| II | Wittenberg, 1521 — *Ninety-Five Hammer Blows* | 2 Reformation |
-| III | Seville, 1522 — *The Sea Swallows the Map* | 1–2 Exploration & Columbian Exchange |
-| IV | Versailles, 1685 — *The Sun King's Stage* | 3 Absolutism & Constitutionalism |
-| V | Paris salon, 1763 — *The Republic of Letters* | 4 Scientific Revolution & Enlightenment |
-| VI | Paris, 1789–94 — *The World Turned Upside Down* (two playable phases) | 5 French Revolution & Napoleon |
-| VII | Manchester, 1844 — *The Engine and the Smoke* | 6 Industrialization |
-| VIII | Berlin, 1885 — *Blood, Iron, and Maps* | 7 Nationalism & Imperialism |
-| IX | London, 1940 — *Their Finest Hour* (night, under the Blitz) | 8 20th-Century Conflicts |
-| X | Berlin, Nov 9 1989 — *The Wall Must Fall* | 9 Cold War & Contemporary Europe |
+| I | Elea & Syracuse, 450–212 BC — *The Race You Cannot Lose* | 1 Limits & Continuity |
+| II | Woolsthorpe, 1666 — *The Plague-Year Orchard* | 2 Differentiation: Definition & Basic Rules |
+| III | Leipzig, 1684 — *The Notation Machine* | 3 Composite, Implicit & Inverse |
+| IV | Padua, 1609 — *All Things Fall* | 4 Contextual Applications |
+| V | Toulouse, 1638 — *The Magistrate of Maxima* | 5 Analytical Applications |
+| VI | Göttingen, 1854 — *The Sum of All Slivers* | 6 Integration & Accumulation |
+| VII | St. Petersburg, 1733 — *The City of Flowing Ink* | 7 Differential Equations |
+| VIII | Linz, 1615 — *The Wine-Barrel Wedding* | 8 Applications of Integration |
+
+The chapters run in **pedagogical** order, not historical order — the Echoes are scattered across time, and the mathematics builds the way the course does. The two halves of the shattered Theorem fuse in Chapter VI, when Gauss walks you through the FTC.
 
 ## How the teaching works
 
-- **Everything testable is taught in character.** NPC dialogue carries the content; knowledge-check choices pay **Insight ✦** for thinking, with gentle corrections (and the facts anyway) when you miss.
-- **The Codex** records every concept as you learn it — 173 entries with AP-unit tags, searchable, written as exam-ready definitions. Completing a chapter seals in any entries you missed.
-- **Echo Visions** bridge the gaps between playable eras (Wars of Religion, Napoleon's arc, 1848, the World Wars' course, 1989's aftermath) so the timeline has no holes.
-- **Timeline Trials**: 5 questions per era (drawn from a 77-question bank), explanation after *every* answer, pass at 4/5, retries draw fresh questions. Completed chapters offer **drills** for review.
+- **Everything testable is taught in character.** Zeno springs the dichotomy paradox on you; a clockmaker teaches the chain rule with gear trains; a cooper derives the washer method from an actual barrel. Knowledge-check choices pay **Insight ✦**, with gentle corrections (and the right answer anyway) when you miss.
+- **Challenge stations** break up the talking — every era has a timed **⚡ Lightning Round** (true/false drill, streak bonuses) and a **🧩 Step Forge** (assemble a worked solution — u-substitution, related rates, the candidates test — in rubric order), and three eras add a **📐 Slope Sketcher**: dial a line against a live curve until it sits tangent. All are required to open the Echo portal.
+- **The Codex** records every concept as you learn it — 118 entries with AP-unit tags, searchable, written as exam-ready definitions, with limit notation typeset AP-style (approach stacked under the lim). Completing a chapter seals in any entries you missed.
+- **Echo Visions** bridge the story between eras (the Newton–Leibniz priority war, L'Hôpital's purchased rule, Cauchy and Weierstrass bringing rigor, Agnesi and Kovalevskaya opening the doors) so the history has no holes.
+- **Timeline Trials**: 5 questions per era (drawn from a 64-question bank), explanation after *every* answer, pass at 4/5, retries draw fresh questions. Completed chapters offer **drills** for review.
 - **Recap cards** after each trial list exactly what that era asks of you on the exam.
-- **Final Exam**: 20 questions across all eras, deferred feedback, review of misses, AP 1–5 scale (18+ = 5).
-- Sensitive history (the Holocaust, the Middle Passage, the Terror, Srebrenica) is presented factually and soberly — no points fanfare, no gamification on those beats.
+- **Final Exam**: 20 questions weighted like the real thing (Units 4–6 and 8 draw extra), deferred feedback, review of misses, AP 1–5 scale (18+ = 5).
 
-## Project layout
+## For the historically anxious
 
-```
-index.html            DOM shell + overlays
-styles.css            parchment-and-ink UI theme
-src/engine/           canvas, input, audio synth, procedural sprites, tiles/decor painters
-src/game/             world sim, dialogue runner, trials, codex, HUD, atlas, screens, exam
-src/data/ch01–ch10    all content: maps (ASCII), NPCs + dialogue, artifacts, codex, questions
-tools/validate.mjs    node tools/validate.mjs — checks maps, walkability, flag reachability,
-                      codex refs, and question integrity across all chapters
-```
+The mathematics is standard AP Calculus AB. The history sticks to the documented record (Newton's 1665–66 plague years, the 1684 *Nova Methodus*, the L'Hôpital–Bernoulli contract, Kepler's 1613 wedding-barrel grievance and 1615 *Nova stereometria*, Riemann's June 10, 1854 habilitation with Gauss attending); legends are flagged as legends (Galileo's tower drop, the cathedral lamp), and minor NPCs — runners, coopers, harbormasters — are inventions in period costume.
 
-Add a chapter by copying any `src/data/chXX_*.js`, registering it in `src/data/index.js`, and running the validator.
-
-Debug mode: append `?debug` and use `window.__APEQ` (`.warp(n)`, `.completeObjectives()`, `.unlockAll()`, `.validate()`).
-
----
-
-*A study companion, not a substitute for your textbook. AP® is a trademark of the College Board, which was not involved in and does not endorse this game.*
+A study companion, not a substitute for your textbook. AP® is a trademark of the College Board, which was not involved in and does not endorse this game.

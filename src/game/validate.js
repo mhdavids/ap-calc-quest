@@ -110,7 +110,23 @@ export function validateAll() {
         if (ids.has(o.id)) warn(`${otag} duplicate id`);
         ids.add(o.id);
         if (o.x == null || o.x < 0 || o.x >= W || o.y < 0 || o.y >= H) warn(`${otag} out of bounds`);
-        if (!o.lines?.length && !o.text) warn(`${otag} has no text/lines`);
+        if (o.kind === 'station') {
+          const st = o.station;
+          if (!st?.type) warn(`${otag} station missing config`);
+          else if (st.type === 'lightning') {
+            if (!Array.isArray(st.facts) || st.facts.length < 6) warn(`${otag} lightning needs >= 6 facts`);
+            for (const f of st.facts || []) if (!f.q || typeof f.t !== 'boolean') warn(`${otag} lightning fact missing q / boolean t`);
+          } else if (st.type === 'forge') {
+            if (!st.title || !st.prompt) warn(`${otag} forge missing title/prompt`);
+            if (!Array.isArray(st.steps) || st.steps.length < 4 || st.steps.length > 9) warn(`${otag} forge needs 4-9 steps`);
+          } else if (st.type === 'slope') {
+            if (typeof st.f !== 'function' || st.x0 == null || !Array.isArray(st.range)) warn(`${otag} slope needs f/x0/range`);
+            else if (st.x0 <= st.range[0] || st.x0 >= st.range[1]) warn(`${otag} slope x0 outside range`);
+            if (!st.title || !st.prompt) warn(`${otag} slope missing title/prompt`);
+          } else warn(`${otag} unknown station type '${st.type}'`);
+          if (!o.set) warn(`${otag} station has no completion flag (set)`);
+          if (!walkable(o.x, o.y)) warn(`${otag} station not on walkable tile`);
+        } else if (!o.lines?.length && !o.text) warn(`${otag} has no text/lines`);
         if (o.codex) codexRefs.push([o.codex, otag]);
         if (o.set) settable.add(o.set);
         if (o.kind === 'artifact' && !walkable(o.x, o.y)) warn(`${otag} artifact not on walkable tile`);

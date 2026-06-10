@@ -66,6 +66,7 @@ export const ch01 = {
         { flag: 'c1.philon', label: 'Divide Philon’s loaf forever' },
         { flag: 'c1.arrow', label: 'Examine the frozen arrow' },
         { flag: 'c1.track', label: 'Read the halfway stones' },
+        { flag: 'c1.spark', label: 'Clear the Lightning Round' },
       ],
 
       npcs: [
@@ -184,6 +185,25 @@ export const ch01 = {
           codex: 'zeno-arrow', insight: 2, set: 'c1.arrow',
         },
         {
+          id: 'spark1', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 17, y: 10,
+          set: 'c1.spark', codex: 'piecewise-continuity',
+          station: {
+            type: 'lightning', seconds: 45,
+            facts: [
+              { q: 'lim_{x→3} (x² − 9)/(x − 3) = 6', t: true },
+              { q: 'If f(2) is undefined, then lim_{x→2} f(x) cannot exist', t: false },
+              { q: 'A limit can equal a value the function never actually reaches', t: true },
+              { q: 'lim_{x→0⁺} 1/x = −∞', t: false },
+              { q: 'If the left and right limits both equal 5, the two-sided limit is 5', t: true },
+              { q: 'Continuity at x = a requires f(a) to be defined', t: true },
+              { q: 'A removable discontinuity can be healed by redefining a single point', t: true },
+              { q: 'y = (2x + 1)/(x − 3) has horizontal asymptote y = 2', t: true },
+              { q: 'If f is continuous with f(0) = −1 and f(1) = 1, IVT guarantees a root in (0, 1)', t: true },
+              { q: 'lim_{x→0} sin(x)/x = 0', t: false },
+            ],
+          },
+        },
+        {
           id: 'track', kind: 'sign', name: 'the halfway stones', x: 13, y: 8,
           lines: [
             'A racing lane crossed by marble stones at 1/2, 3/4, 7/8, and 15/16 of its length. Someone has chiseled totals beneath: *“and yet the runner finishes.”*',
@@ -243,6 +263,7 @@ export const ch01 = {
         { flag: 'c1b.heron', label: 'Fix Heron’s broken fraction' },
         { flag: 'c1b.lookout', label: 'Decode the lookout’s flags' },
         { flag: 'c1b.sand', label: 'Examine the circles in the sand' },
+        { flag: 'c1b.forge', label: 'Forge a 0/0 evaluation' },
       ],
 
       npcs: [
@@ -325,6 +346,23 @@ export const ch01 = {
           codex: 'pi-bounds', insight: 2, set: 'c1b.sand',
         },
         {
+          id: 'forge1', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 19, y: 9,
+          set: 'c1b.forge', codex: 'limit-tables',
+          station: {
+            type: 'forge',
+            title: 'Evaluate a 0/0 limit',
+            prompt: 'Evaluate lim_{x→2} (x² − 4)/(x − 2). Assemble the solution in exam order:',
+            steps: [
+              'Substitute x = 2 — top and bottom both give 0: the form 0/0',
+              '0/0 is **indeterminate** — a question, not an answer',
+              'Factor the numerator: x² − 4 = (x − 2)(x + 2)',
+              'Cancel the common factor (x − 2) — legal near x = 2, where x ≠ 2',
+              'Substitute again into the simplified x + 2',
+              'Conclude: the limit is 4',
+            ],
+          },
+        },
+        {
           id: 'tideboard', kind: 'sign', name: 'the harbor tide-board', x: 3, y: 4,
           lines: [
             'Depth readings, hour by hour: *2 cubits at dawn, 5 at midday.* A pilot has scrawled: “Drew 3½ cubits at the bar — when do we cross?”',
@@ -372,6 +410,8 @@ export const ch01 = {
     'pi-bounds': { term: 'Archimedes’ bounds on π', def: 'With 96-sided polygons inside and outside a circle, Archimedes proved 3 10/71 < π < 3 1/7 (≈3.1408 to ≈3.1429) — a squeeze argument executed by hand around 250 BC, accurate to about 0.04%.', unit: '1' },
     'zeno-dichotomy': { term: 'Zeno’s dichotomy paradox', def: 'To cross a distance you must first cross half, then half the remainder, forever — “infinitely many tasks.” Resolved by limits: the partial sums 1/2, 3/4, 7/8, … approach 1. An infinite process can have a finite, exact limit.', unit: '1' },
     'zeno-arrow': { term: 'Zeno’s arrow paradox', def: 'At each instant an arrow occupies one position, so it is “at rest at every instant” — so how does it move? The resolution requires *instantaneous velocity*: the limit of average velocity over shrinking time intervals. The paradox is a 2,100-year-early advertisement for the derivative.', unit: '1' },
+    'piecewise-continuity': { term: 'Continuity of piecewise functions', def: 'At a seam x = a of a piecewise function, check the three conditions with the pieces: the left piece’s limit, the right piece’s limit, and the defined value must all agree. AP staple: “find k so f is continuous” — set the two pieces equal at the seam and solve for k. Differentiability at a seam additionally needs the one-sided *derivatives* to match.', unit: '1' },
+    'limit-tables': { term: 'Estimating limits from tables', def: 'To estimate lim_{x→a} f(x) numerically, read values approaching a from BOTH sides (x = a ± 0.1, ±0.01, …) and watch what they settle toward — the value f(a) itself is irrelevant and may be absent. If the two sides head to different values, report that the limit does not exist. Tables show trends, not proof: answers are estimates.', unit: '1' },
   },
 
   trial: {

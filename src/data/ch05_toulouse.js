@@ -63,6 +63,9 @@ export const ch05 = {
       { flag: 'c5.bernard', label: 'Read the grain of Bernard’s beams' },
       { flag: 'c5.letter', label: 'Read the letter from Descartes' },
       { flag: 'c5.scales', label: 'Examine the scales of the Parlement' },
+      { flag: 'c5.spark', label: 'Clear the Lightning Round' },
+      { flag: 'c5.forge', label: 'Forge a candidates test' },
+      { flag: 'c5.slope', label: 'Find the flat spot at the Slope Station' },
     ],
 
     npcs: [
@@ -183,6 +186,52 @@ export const ch05 = {
         codex: 'balance-extremum', insight: 2, set: 'c5.scales',
       },
       {
+        id: 'spark5', kind: 'station', icon: 'bolt', name: 'the Lightning Round', x: 19, y: 3,
+        set: 'c5.spark', codex: 'justifications',
+        station: {
+          type: 'lightning', seconds: 45,
+          facts: [
+            { q: 'Every interior local max of a differentiable function has f′ = 0 there', t: true },
+            { q: 'f′(c) = 0 guarantees a local max or min at c', t: false },
+            { q: 'MVT requires continuity on [a, b] and differentiability on (a, b)', t: true },
+            { q: 'f″ > 0 on an interval means the graph is concave up there', t: true },
+            { q: 'An inflection point occurs wherever f″ = 0', t: false },
+            { q: 'f′(c) = 0 and f″(c) < 0 means a local maximum at c', t: true },
+            { q: 'Absolute extrema on a closed interval can occur at the endpoints', t: true },
+            { q: 'If f′ > 0 on an interval, f is increasing on that interval', t: true },
+            { q: 'Rolle’s theorem additionally requires f(a) = f(b)', t: true },
+            { q: 'The candidates test compares the values of f′ at the candidates', t: false },
+          ],
+        },
+      },
+      {
+        id: 'forge5', kind: 'station', icon: 'puzzle', name: 'the Step Forge', x: 10, y: 9,
+        set: 'c5.forge',
+        station: {
+          type: 'forge',
+          title: 'The candidates test',
+          prompt: 'Find the absolute extrema of a continuous f on a closed interval [a, b] — in the order the rubric wants:',
+          steps: [
+            'Confirm f is continuous on the closed interval [a, b] — EVT now guarantees winners exist',
+            'Compute f′ and find the critical points inside (a, b): f′ = 0 or f′ undefined',
+            'Evaluate f (not f′!) at every critical point and at both endpoints',
+            'Compare the candidate values: largest = absolute max, smallest = absolute min',
+            'Answer with the value AND where it occurs — both halves are graded',
+          ],
+        },
+      },
+      {
+        id: 'slope5', kind: 'station', icon: 'ruler', name: 'the Slope Sketcher', x: 18, y: 11,
+        set: 'c5.slope',
+        station: {
+          type: 'slope',
+          title: 'The flat spot',
+          prompt: 'The dot sits at a **local minimum** of f. Before touching anything — what must the tangent’s slope be? Now prove it with your hands.',
+          f: (x) => (x * x * x - 12 * x) / 12,
+          x0: 2, range: [-3.6, 3.6],
+        },
+      },
+      {
         id: 'vineyard-sign', kind: 'sign', name: 'the vineyard boundary stone', x: 2, y: 11,
         lines: [
           '“PLOT OF MME ROUX — 100 BY 200 PACES, RIVERSIDE. Largest enclosure of the 1638 survey.” Someone has chalked the working beneath: A(x) = x(400 − 2x), A′ = 400 − 4x, summit at x = 100. A(0) = A(200) = 0: *the endpoints grow no grapes.*',
@@ -228,6 +277,7 @@ export const ch05 = {
     'f-fprime-graphs': { term: 'Reading f from f′ (and back)', def: 'Where f′ is positive/negative, f rises/falls; where f′ crosses zero downward, f has a peak (upward: a valley); where f′ itself peaks, f has an inflection. Given a graph of f′, every question about f’s shape is a question about f′’s sign and slope. A perennial AP multiple-choice genre.', unit: '5' },
     'balance-extremum': { term: 'Zero slope at the turn', def: 'A smooth quantity that rises then falls must pass through an instant of zero slope at the turn — the scale-beam through level. This is the geometric soul of Fermat’s theorem and the reason “set f′ = 0” finds peaks. (Non-smooth exceptions — corners — are why “or f′ undefined” rides along.)', unit: '5' },
     'descartes-feud': { term: 'The Fermat–Descartes feud (1637–38)', def: 'Descartes, stung that Fermat’s tangent/maxima methods rivaled his own Géométrie, attacked them as “groping in the dark”; months of proxy warfare by post followed. Fermat’s method prevailed (Descartes conceded, gracelessly), and the pair’s coordinate geometry became calculus’s stage.', unit: '5' },
+    'justifications': { term: 'Writing justifications (free response)', def: 'Graders accept CALCULUS reasons, not picture reasons. Local min at c: “f′ changes from negative to positive at c.” Increasing: “f′ > 0 on the interval.” Concave up: “f″ > 0” or “f′ is increasing.” Inflection: “f″ changes sign at c.” Absolute extrema: cite the candidates table. Never write “because the graph goes up” — name the derivative fact.', unit: '5' },
   },
 
   trial: {

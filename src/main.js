@@ -12,6 +12,7 @@ import { Hud } from './game/hud.js';
 import { Atlas } from './game/atlas.js';
 import { Screens } from './game/screens.js';
 import { Exam } from './game/exam.js';
+import { Minigames } from './game/minigames.js';
 import { CHAPTERS } from './data/index.js';
 import { validateAll } from './game/validate.js';
 
@@ -153,6 +154,7 @@ window.addEventListener('keydown', (e) => {
     case 'dialogue': Dialogue.key(e); break;
     case 'trial': Trial.key(e); break;
     case 'exam': Exam.key(e); break;
+    case 'minigame': Minigames.key(e); break;
     case 'vision': Screens.visionKey(e); break;
     case 'letter': Screens.letterKey(e); break;
     case 'complete': Screens.completeKey(e); break;
@@ -183,6 +185,7 @@ Hud.init();
 Atlas.init();
 Screens.init();
 Exam.init();
+Minigames.init();
 Screens.showTitle();
 qs('#loading')?.remove();
 requestAnimationFrame((ms) => { last = ms / 1000; requestAnimationFrame(frame); });
